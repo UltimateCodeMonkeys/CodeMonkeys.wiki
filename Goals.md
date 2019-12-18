@@ -1,3 +1,5 @@
-* Einchecken neuer Features nur mit Dokumentation
-* Beispiele für die einzelnen Pakete anlegen
-* Template Repositories für CodeMonkeysMVVM basierte Xamarin Projekte
+* Better documentation
+  * Checkin of new features only with documentation attached.
+* Providing samples for the different packages
+* Providing a sample app
+* (maybe) Providing a visual studio project template
