@@ -3,4 +3,4 @@
 * Primary focus changed to Xamarin.Forms. WPF can follow but is not guaranteed.
 * Providing samples for the different packages
 * Providing a sample app
-* (maybe) Providing a visual studio project template
+* Providing a visual studio project template (maybe)
