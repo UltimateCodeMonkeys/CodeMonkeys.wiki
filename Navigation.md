@@ -88,4 +88,10 @@ navigationService.Register<IMainViewModel, MainView>()
 ```  
 
 # Navigating
-
+When you want to navigate from one ViewModel to another, there are different approaches on how to achieve this goal.  
+The first and obvious one is that you just use the NavigationService's methods:  
+`public virtual async Task ShowAsync<TDestinationViewModel>()`  
+`public virtual async Task ShowAsync<TDestinationViewModel, TModel>(TModel model)`  
+  
+In addition, you can also use the `ViewModelBase` from the `CodeMonkeys.MVVM.ViewModels.Navigation` namespace which provide methods to show another ViewModel or close the current one.
+Of course they are just using the NavigationService aswell, but in my opinion it's just a little bit more convinient.
