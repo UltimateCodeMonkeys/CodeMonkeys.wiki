@@ -67,10 +67,25 @@ navigationService.Register<IMainViewModel, MainView>()
 
 The extension methods provide registration functionality in fluent style:
 
-* Registering ViewModel to View
-* Registering ViewModel to specific views for phone, tablet, desktop
+* Registering ViewModel to View  
+`navigationService.Register<IMainViewModel, MainView>(preCreateInstance: false);`
+* Registering ViewModel to specific views for phone, tablet, desktop  
+`navigationService.Register<IMainViewModel, MainViewPhone, MainViewTablet>();`  
+`navigationService.Register<IMainViewModel, MainViewPhone, MainViewTablet, MainViewDesktop>()`  
 * Making a registration platform specific
+`navigationService.Register<IMainViewModel, MainView>().OnPlatform(DevicePlatforms.Android);`  
 * Enabling or disabling view pre-creation
-  
+`navigationService.Register<IMainViewModel, MainView>().OnPlatform(DevicePlatforms.Android);`  
+* Setting the main page  
+`navigationService.SetRoot<IMainViewModel>(mainViewModelInstance);`  
+
+Some fluent example:
+```csharp
+navigationService.Register<IMainViewModel, MainView>()
+    .OnPlatform(DevicePlatforms.Android)
+    .OnPlatform(DevicePlatforms.iOS)
+    .Prebuild();
+```  
+
 # Navigating
 
