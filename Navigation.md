@@ -64,7 +64,13 @@ navigationService.Register<IMainViewModel, MainView>()
   
   
 ## Using the extension methods
-  
+
+The extension methods provide registration functionality in fluent style:
+
+* Registering ViewModel to View
+* Registering ViewModel to specific views for phone, tablet, desktop
+* Making a registration platform specific
+* Enabling or disabling view pre-creation
   
 # Navigating
 
