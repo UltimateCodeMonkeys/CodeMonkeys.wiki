@@ -95,3 +95,73 @@ The first and obvious one is that you just use the NavigationService's methods:
   
 In addition, you can also use the `ViewModelBase` from the `CodeMonkeys.MVVM.ViewModels.Navigation` namespace which provide methods to show another ViewModel or close the current one.
 Of course they are just using the NavigationService aswell, but in my opinion it's just a little bit more convinient.
+
+Example using the NavigationService:
+```csharp
+public class LoginViewModel
+{
+    private readonly IViewModelNavigationService _navigationService;
+    private readonly ILoginService _loginService;
+
+    public string UserName { get; set; }
+    public string Password { get; set; }
+
+    public ICommand LoginCommand => new AsyncCommand(LoginAsync);
+
+    public LoginViewModel(
+        IViewModelNavigationService navigationService,
+        ILoginService loginService)
+    {
+        _navigationService = navigationService;
+        _loginService = loginService;
+    }
+    
+    private async Task LoginAsync()
+    {
+        if (_loginService.TryLoginAsync(
+            UserName,
+            Password,
+            out LoginResult loginResult)
+        {
+            await _navigationService.ShowAsync<IMainViewModel>(
+                loginResult.User);
+        }
+
+        // some error handling        
+    }
+}
+```
+  
+  
+Example using the `CodeMonkeys.MVVM.ViewModels.Navigation` ViewModelBase:
+```csharp
+public class LoginViewModel :
+    CodeMonkeys.MVVM.ViewModels.Navigation.ViewModelBase
+{
+    private readonly ILoginService _loginService;
+
+    public string UserName { get; set; }
+    public string Password { get; set; }
+
+    public ICommand LoginCommand => new AsyncCommand(LoginAsync);
+
+    public LoginViewModel(ILoginService loginService)
+    {
+        _loginService = loginService;
+    }
+    
+    private async Task LoginAsync()
+    {
+        if (_loginService.TryLoginAsync(
+            UserName,
+            Password,
+            out LoginResult loginResult)
+        {
+            await ShowAsync<IMainViewModel>(
+                loginResult.User);
+        }
+
+        // some error handling        
+    }
+}
+```
