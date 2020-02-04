@@ -61,6 +61,10 @@ E.g. only for Android:
 navigationService.Register<IMainViewModel, MainView>()
     .OnPlatform(DevicePlatforms.Android);
 ```
-
+  
+  
+## Using the extension methods
+  
+  
 # Navigating
 
