@@ -115,7 +115,10 @@ Instead, these ViewModel implementations are resolving an instance of the servic
 * `CloseAsync<TListenerViewModel, TResult>`
 
 In addition, these ViewModels are called when the page is closed (e.g. because the user is navigating back or forward).
-
+  
+Please note that the `CloseAsync` method only works when registering specific ViewModel type to specific View type at navigation service bootstrap (e.g. `NavigationService.Register<MainViewModel, MainView>();`).  
+If you want to use interfaces for registration, you have to use the [`Navigation.ViewModelBase<TInterface>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBaseT.cs).
+  
 ```csharp
 // CodeMonkeys.MVVM.ViewModels.ViewModelBase:
 public class ItemListViewModel :
