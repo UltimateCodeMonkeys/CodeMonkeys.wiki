@@ -3,8 +3,22 @@ In this package you will find the default MVVM implementations like `PropertyCha
 
 # `BindingBase`
 The [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/PropertyChanged/BindingBase/BindingBase.cs) is our default `INotifyPropertyChanged` implementation.
-It brings functionality like informing about property changes.
-* features
+
+* implementation of `INofityPropertyChanged`
+* convenient methods `GetValue` and `SetValue` to easily declare a property and use `INotifyPropertyChanged`
+* `INotifyPropertyChanged` for nested classes
+* `INotifyPropertyChanged` for dependent properties (e.g. update message for `Age` property when `DateOfBirth` has changed)
+* controlling the `INotifyPropertyChanged` events via attributes (see below)
+* automatically updating `ICommand.CanExecute` if there is any `ICommand` in the class
+
+## How to create a property
+```csharp
+public class Model
+{
+
+}
+```
+
 * how to set up a property
 * custom events and how to use them
 
