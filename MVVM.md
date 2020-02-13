@@ -15,7 +15,41 @@ The [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/
 ```csharp
 public class Model
 {
+    // simple property with PropertyChanged support
+    public string Name
+    {
+        get => GetValue<string>();
+        set => SetValue(value);
+    }
 
+    // add custom PropertyChanged handler
+    public DateTime DateOfBirth
+    {
+        get => GetValue<DateTime>();
+        set => SetValue(value, OnDateOfBirthChanged);
+    }
+    private void OnDateOfBirthChanged (object sender, PropertyChangedEventArgs eventArgs) { ... }
+
+    // add custom PropertyChanged handler
+    // and custom PropertyChanging handler
+    public Guid Id
+    {
+        get => GetValue<Guid>();
+        set => SetValue(value, propertyChanging: OnIdChanging);
+    }
+    private void OnIdChanging (object sender, PropertyChangingEventArgs eventArgs) { ... }
+
+    // add custom PropertyChanged action
+    public string Url
+    {
+        get => GetValue<string>();
+        set => SetValue(value, (url) => 
+            {
+                if (!url.EndsWith('/'))
+                    url += "/";
+            });
+    }
+    private void OnDateOfBirthChanged (object sender, PropertyChangedEventArgs eventArgs) { ... }
 }
 ```
 
