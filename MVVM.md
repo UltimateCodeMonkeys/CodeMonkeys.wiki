@@ -35,8 +35,9 @@ public class Model
     public Guid Id
     {
         get => GetValue<Guid>();
-        set => SetValue(value, propertyChanging: OnIdChanging);
+        set => SetValue(value, OnIdChanged, OnIdChanging);
     }
+    private void OnIdChanged (object sender, PropertyChangedEventArgs eventArgs) { ... }
     private void OnIdChanging (object sender, PropertyChangingEventArgs eventArgs) { ... }
 
     // add custom PropertyChanged action
