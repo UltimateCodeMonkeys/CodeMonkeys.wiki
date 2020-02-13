@@ -107,6 +107,48 @@ navigationService.ShowAsync<IDetailsViewModel, Item>(selectedItem);
   
 ### 3. Simplified navigation: [`Navigation.ViewModelBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBase.cs)
 
+The implementations in the namespace `CodeMonkeys.MVVM.ViewModels.Navigation` are making navigating between ViewModels much easier since there is no need to store and call the `IViewModelNavigationService` instance every time.
+Instead, these ViewModel implementations are resolving an instance of the service itself and encapsulating the most common methods:
+* `ShowAsync<TDestinationViewModel>`
+* `CloseAsync`
+* `CloseAsync<TListenerViewModel>`
+* `CloseAsync<TListenerViewModel, TResult>`
+
+In addition, these ViewModels are called when the page is closed (e.g. because the user is navigating back or forward).
+
+```csharp
+// CodeMonkeys.MVVM.ViewModels.ViewModelBase:
+public class ItemListViewModel :
+    CodeMonkeys.MVVM.ViewModels.ViewModelBase 
+{
+    private readonly IViewModelNavigationService _navigationService;
+
+    public ICommand ItemSelected => new AsyncCommand<Item>(HandleItemSelected);
+
+    public ItemListViewModel(IViewModelNavigationService navigationService)
+    {
+        _navigationService = navigationService;
+    }
+
+    private async Task HandleItemSelected (Item selectedItem)
+    {
+        _navigationService.ShowAsync<IItemDetailsViewModel, Item>(selectedItem);
+    }
+}
+
+// CodeMonkeys.MVVM.ViewModels.Navigation.ViewModelBase:
+public class ItemListViewModel : 
+    CodeMonkeys.MVVM.ViewModels.Navigation.ViewModelBase
+{
+    public ICommand ItemSelected => new AsyncCommand<Item>(HandleItemSelected);
+
+    private async Task HandleItemSelected (Item selectedItem)
+    {
+        ShowAsync<IItemDetailsViewModel, Item>(selectedItem);
+    }
+}
+```
+
 * choosing the right interface
 * initialization
 * factory
