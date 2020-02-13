@@ -8,7 +8,7 @@ The [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/
 * convenient methods `GetValue` and `SetValue` to easily declare a property and use `INotifyPropertyChanged`
 * `INotifyPropertyChanged` for nested classes
 * `INotifyPropertyChanged` for dependent properties (e.g. update message for `Age` property when `DateOfBirth` has changed)
-* controlling the `INotifyPropertyChanged` events via attributes (see below)
+* controlling the `INotifyPropertyChanged` events via attributes
 * automatically updating `ICommand.CanExecute` if there is any `ICommand` in the class
 
 ## How to create a property
@@ -50,14 +50,30 @@ public class Model
                     url += "/";
             });
     }
-    private void OnDateOfBirthChanged (object sender, PropertyChangedEventArgs eventArgs) { ... }
 }
 ```
 
-* how to set up a property
-* custom events and how to use them
-
 # Working with ViewModels
+
+## Overview of the different base classes
+
+1. The basic one: [`ViewModelBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/ViewModelBase.cs)
+
+This is a very basic implementation and just provides a property `public bool IsInitialized` to state wether this instance has been set up using the `InitializeAsync` method.
+This method is automatically invoked when creating instances using the `ViewModelFactory`.
+
+Example usage:
+```csharp
+public class CalendarViewModel :
+    ViewModelBase
+{
+    public override async Task InitializeAsync()
+    {
+        // some async logic like database access here...
+    }
+}
+```
+
 * choosing the right interface
 * initialization
 * factory
