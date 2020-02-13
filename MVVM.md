@@ -103,6 +103,9 @@ public class DetailsViewModel :
 // Navigation example:
 navigationService.ShowAsync<IDetailsViewModel, Item>(selectedItem);
 ```
+  
+  
+### 3. Simplified navigation: [`Navigation.ViewModelBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBase.cs)
 
 * choosing the right interface
 * initialization
