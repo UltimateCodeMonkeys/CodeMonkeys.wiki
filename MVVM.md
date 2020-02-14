@@ -16,7 +16,8 @@ The [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/
   
 ## How to create a property
 ```csharp
-public class Model
+public class Model :
+    BindingBase
 {
     // simple property with PropertyChanged support
     public string Name
@@ -152,6 +153,8 @@ public class ItemListViewModel :
 }
 ```
 
+Note that there is also a "navigation implementation" of the [`ViewModelBase<TModel>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/ViewModelBaseT.cs).
+It is also located in the `CodeMonkeys.MVVM.ViewModels.Navigation` namespace and called [`ViewModelBase<TInterface, TModel>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBaseTT.cs)
 * choosing the right interface
 * initialization
 * factory
