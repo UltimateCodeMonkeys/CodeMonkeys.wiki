@@ -155,11 +155,11 @@ public class ItemListViewModel :
 
 Note that there is also a "navigation implementation" of the [`ViewModelBase<TModel>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/ViewModelBaseT.cs).
 It is also located in the `CodeMonkeys.MVVM.ViewModels.Navigation` namespace and called [`ViewModelBase<TInterface, TModel>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBaseTT.cs)
-* choosing the right interface
-* initialization
-* factory
-* commands
 
+## The [`ViewModelFactory`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Factories/ViewModelFactory.cs)
+  
+## Using our `ICommand` implementations
+  
 # Working with the `ModelBase`
 * track changes and commit/undo
 
