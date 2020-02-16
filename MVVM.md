@@ -157,6 +157,15 @@ Note that there is also a "navigation implementation" of the [`ViewModelBase<TMo
 It is also located in the `CodeMonkeys.MVVM.ViewModels.Navigation` namespace and called [`ViewModelBase<TInterface, TModel>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBaseTT.cs)
 
 ## The [`ViewModelFactory`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Factories/ViewModelFactory.cs)
+You can find the `ViewModelFactory` in the namespace `CodeMonkeys.MVVM.Factories`.
+In order to use the factory, you need to configure it calling the `ViewModelFactory.Configure` method and passing an `IDependencyResolver` instance and optionally an `ILogService` instance, too.
+  
+After setting up the factory, you are able to create ViewModel instances with it, using one of the following methods:
+* `public static TViewModelInterface Resolve<TViewModelInterface>(bool initialize = true)`
+* `public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface>(bool initialize = true)`
+* `public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface, TModel>(TModel model)`
+  
+The `bool initialize = true` parameter indicates wether the `Initialize` method of your `IViewModel` should be called.
   
 ## Using our `ICommand` implementations
   
