@@ -169,6 +169,14 @@ The `bool initialize = true` parameter indicates wether the `Initialize` method 
   
 ## Using our `ICommand` implementations
   
+### 1. Keeping it simple: [`Command`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/Command.cs)
+  
+### 2. Defining the parameter type: [`Command<TParameter>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/CommandT.cs)
+  
+### 3. Want to do some asynchronous stuff? [`AsyncCommand`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/AsyncCommand.cs)
+  
+### 4. Async and defined: [`AsyncCommand<TParameter>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/AsyncCommandT.cs)
+  
 # Working with the `ModelBase`
 * track changes and commit/undo
 
