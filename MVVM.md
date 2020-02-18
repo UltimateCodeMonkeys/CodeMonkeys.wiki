@@ -274,5 +274,18 @@ It is set to `true` whenever `SetValue()` is called and on the other hand set to
 `CommitChanges()` or `ResetChanges()`.
 In addition, there is a `ClearIsDirtyFlag()` for cases when you need to reset `IsDirty` to `false` but can't use `CommitChanges()` or `ResetChanges()`.
 
+```csharp
+var model = new Model(); // IsDirty is false
+model.Name = "Joe Example"; // IsDirty is true here
+
+model.CommitChanges(); // IsDirty is false again
+
+model.Phone = "1234567890"; // IsDirty is true
+model.ResetChanges(); // IsDirty is true and Phone is string.Empty again
+
+model.Id = 1234; // IsDirty is true
+model.ClearIsDirtyFlag(); // IsDirty is false
+```
+
 # Attributes
 * overview and examples
