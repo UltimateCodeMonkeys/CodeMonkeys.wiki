@@ -259,8 +259,9 @@ public class ItemsListViewModel
 }
 ```
   
-# Working with the `ModelBase`
-* track changes and commit/undo
+# Working with the [`ModelBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Models/ModelBase.cs)
+
+The `ModelBase` is an extension of the 
 
 # Attributes
 * overview and examples
