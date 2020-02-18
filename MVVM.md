@@ -301,8 +301,32 @@ model.ResetChanges(); // LastPropertySet is string.Empty
 ```
   
 ## `CommitChanges()`
+This method will copy all of your model's current property values into a private `ConcurrentDictionary`.  
+`IsDirty` and `LastPropertySet` are reset to its initial values.  
+A boolean indicating wether commiting was successful is returned from the method.
   
+You can override this method to adapt it to your needs and extend its functionality.  
+    
 ## `ResetChanges()`
+This method is used for the exact opposite of `CommitChanges()`.  
+It reads the values that are stored inside the private `ConcurrentDictionary` and writes them back at the according properties. If there are no values stored yet (no `CommitChanges()` call has been made), initial values are used.
+  
+You can override this method to adapt it to your needs and extend its functionality (e.g. reset fields aswell).
   
 # Attributes
-* overview and examples
+In the namespace `CodeMonkeys.MVVM.Attributes` we provide you some functionality to adapt the `INotifyPropertyChanged` process to your needs:
+
+## [`DependsOn`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DependsOn.cs)
+Target: **Property**
+Can use multiple times: **yes**
+Is inherited: **yes**
+  
+## [`DontAffectIsDirty`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DontAffectIsDirty.cs)
+Target: **Property**
+Can use multiple times: **no**
+Is inherited: **yes**
+  
+## [`SuppressNotifyPropertyChanged`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/SuppressNotifyPropertyChanged.cs)
+Target: **Class**, **Property**
+Can use multiple times: **no**
+Is inherited: **yes**
