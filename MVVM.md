@@ -161,9 +161,15 @@ You can find the `ViewModelFactory` in the namespace `CodeMonkeys.MVVM.Factories
 In order to use the factory, you need to configure it calling the `ViewModelFactory.Configure` method and passing an `IDependencyResolver` instance and optionally an `ILogService` instance, too.
   
 After setting up the factory, you are able to create ViewModel instances with it, using one of the following methods:
-* `public static TViewModelInterface Resolve<TViewModelInterface>(bool initialize = true)`
-* `public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface>(bool initialize = true)`
-* `public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface, TModel>(TModel model)`
+```csharp
+public static TViewModelInterface Resolve<TViewModelInterface>(bool initialize = true)
+```
+```csharp
+public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface>(bool initialize = true)
+```
+```csharp
+public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface, TModel>(TModel model)
+```
   
 The `bool initialize = true` parameter indicates wether the `Initialize` method of your `IViewModel` should be called.
   
