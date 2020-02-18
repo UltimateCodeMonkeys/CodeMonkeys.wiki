@@ -261,7 +261,18 @@ public class ItemsListViewModel
   
 # Working with the [`ModelBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Models/ModelBase.cs)
 
-The `ModelBase` is an extension of the [`BindingBase`](#BindingBase).
+The `ModelBase` is an extension of the [`BindingBase`](#BindingBase) that adds the following functionalities:
+* `IsDirty` property indicating wether another property of the model has changed recently
+* `LastPropertySet` holding the name of the property changed the most recent (and changed `IsDirty`)
+* `CommitChanges()` and `ResetChanges()` methods that allow you to always keep a consistent state
+
+I will go through the features and give some examples on how to use them.
+
+## Understanding the `IsDirty` flag
+This flag indicates wether one of your model's properties has been changed after the last commit.  
+It is set to `true` whenever `SetValue()` is called and on the other hand set to `false` when calling  
+`CommitChanges()` or `ResetChanges()`.
+In addition, there is a `ClearIsDirtyFlag()` for cases when you need to reset `IsDirty` to `false` but can't use `CommitChanges()` or `ResetChanges()`.
 
 # Attributes
 * overview and examples
