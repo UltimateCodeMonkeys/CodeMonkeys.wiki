@@ -288,6 +288,17 @@ model.ClearIsDirtyFlag(); // IsDirty is false
 ```
   
 ## `LastPropertySet`
+This can be used to get the name of the property that was last changed.
+
+```csharp
+var model = new Model(); // LastPropertySet is string.Empty
+model.Name = "Joe Example"; // LastPropertySet is "Name"
+
+model.CommitChanges(); // LastPropertySet is string.Empty
+
+model.Phone = "123456789"; // LastPropertySet is "Phone"
+model.ResetChanges(); // LastPropertySet is string.Empty
+```
   
 ## `CommitChanges()`
   
