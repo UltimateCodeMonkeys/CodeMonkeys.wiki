@@ -22,14 +22,14 @@ public class Model :
     // simple property with PropertyChanged support
     public string Name
     {
-        get => GetValue<string>();
+        get => return GetValue<string>();
         set => SetValue(value);
     }
 
     // add custom PropertyChanged handler
     public DateTime DateOfBirth
     {
-        get => GetValue<DateTime>();
+        get => return GetValue<DateTime>();
         set => SetValue(value, OnDateOfBirthChanged);
     }
     private void OnDateOfBirthChanged (object sender, PropertyChangedEventArgs eventArgs) { ... }
@@ -38,7 +38,7 @@ public class Model :
     // and custom PropertyChanging handler
     public Guid Id
     {
-        get => GetValue<Guid>();
+        get => return GetValue<Guid>();
         set => SetValue(value, OnIdChanged, OnIdChanging);
     }
     private void OnIdChanged (object sender, PropertyChangedEventArgs eventArgs) { ... }
@@ -47,7 +47,7 @@ public class Model :
     // add custom PropertyChanged action
     public string Url
     {
-        get => GetValue<string>();
+        get => return GetValue<string>();
         set => SetValue(value, (url) => 
             {
                 if (!url.EndsWith('/'))
@@ -92,7 +92,7 @@ public class DetailsViewModel :
 {
     public Item Item
     {
-        get => GetValue<Item>();
+        get => return GetValue<Item>();
         private set => SetValue(value);
     }
     public override async Task InitializeAsync(Item model)
