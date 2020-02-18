@@ -182,14 +182,82 @@ public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface, 
 The `bool initialize = true` parameter indicates wether the `Initialize` method of your `IViewModel` should be called.
   
 ## Using our `ICommand` implementations
-  
+
+The namespace of our `Commands` is `CodeMonkeys.MVVM.Commands`, so your `using` directive would look like this:
+
+```csharp
+using CodeMonkeys.MVVM.Commands;
+```
+
 ### 1. Keeping it simple: [`Command`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/Command.cs)
+```csharp
+public class LoginViewModel
+{
+    public string UserName
+    {
+        get => return GetValue<string>();
+        set => SetValue(value);
+    }
+
+    public string Password
+    {
+        get => return GetValue<string>();
+        set => SetValue(value);
+    }
+
+    public ICommand ClearUserNameCommand => new Command(() => UserName = string.Empty);
+    public ICommand ClearPasswordCommand { get; private set; }    
+
+    public LoginViewModel()
+    {
+        ClearPasswordCommand = new Command(ClearPasswordField);
+    }
+
+    private void ClearPasswordField() { ... }
+}
+```
   
 ### 2. Defining the parameter type: [`Command<TParameter>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/CommandT.cs)
+```csharp
+public class ItemsListViewModel
+{
+    public IList<Item> Items
+    {
+        get => return GetValue<IList<Item>>();
+        set => SetValue(value);
+    }
+
+    public ICommand SelectItemCommand => new Command<Item>((item) => SelectItem(item));   
+
+    private void SelectItem (Item selectedItem) { ... }
+}
+```
   
 ### 3. Want to do some asynchronous stuff? [`AsyncCommand`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/AsyncCommand.cs)
+```csharp
+public class LoginViewModel
+{
+    public ICommand LoginCommand => new AsyncCommand(Login);   
+
+    private async Task Login () { ... }
+}
+```
   
 ### 4. Async and defined: [`AsyncCommand<TParameter>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/AsyncCommandT.cs)
+```csharp
+public class ItemsListViewModel
+{
+    public IList<Item> Items
+    {
+        get => return GetValue<IList<Item>>();
+        set => SetValue(value);
+    }
+
+    public ICommand ShowItemDetailsCommand => new AsyncCommand<Item>((item) => ShowItemDetails(item));   
+
+    private async Task ShowItemDetails (Item selectedItem) { ... }
+}
+```
   
 # Working with the `ModelBase`
 * track changes and commit/undo
