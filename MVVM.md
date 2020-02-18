@@ -317,16 +317,36 @@ You can override this method to adapt it to your needs and extend its functional
 In the namespace `CodeMonkeys.MVVM.Attributes` we provide you some functionality to adapt the `INotifyPropertyChanged` process to your needs:
 
 ## [`DependsOn`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DependsOn.cs)
-Target: **Property**
-Can use multiple times: **yes**
-Is inherited: **yes**
+Target: **Property**  
+Can use multiple times: **yes**  
+Is inherited: **yes**  
+  
+Indicates that this property's value relies on some other property (or properties).  
+This is the case for calculated properties like age.
+```csharp
+public class Person
+{
+    public DateTime DateOfBirth
+    {
+        get => return GetValue<DateTime>();
+        set => SetValue(value);
+    }
+
+    [DependsOn(nameof(DateOfBirth)]
+    public int Age
+    {
+        get => return (DateTime.Now - DateOfBirth).Years;
+    }
+}
+```
   
 ## [`DontAffectIsDirty`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DontAffectIsDirty.cs)
-Target: **Property**
-Can use multiple times: **no**
-Is inherited: **yes**
+Target: **Property**  
+Can use multiple times: **no**  
+Is inherited: **yes**  
+
   
 ## [`SuppressNotifyPropertyChanged`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/SuppressNotifyPropertyChanged.cs)
-Target: **Class**, **Property**
-Can use multiple times: **no**
-Is inherited: **yes**
+Target: **Class**, **Property**  
+Can use multiple times: **no**  
+Is inherited: **yes**  
