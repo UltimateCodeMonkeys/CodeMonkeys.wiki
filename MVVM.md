@@ -110,10 +110,18 @@ navigationService.ShowAsync<IDetailsViewModel, Item>(selectedItem);
 
 The implementations in the namespace `CodeMonkeys.MVVM.ViewModels.Navigation` are making navigating between ViewModels much easier since there is no need to store and call the `IViewModelNavigationService` instance every time.
 Instead, these ViewModel implementations are resolving an instance of the service itself and encapsulating the most common methods:
-* `ShowAsync<TDestinationViewModel>`
-* `CloseAsync`
-* `CloseAsync<TListenerViewModel>`
-* `CloseAsync<TListenerViewModel, TResult>`
+```csharp
+public async Task ShowAsync<TDestinationViewModel>
+```
+```csharp
+public async Task CloseAsync()
+```
+```csharp
+public async Task CloseAsync<TListenerViewModel>()
+```
+```csharp
+public async Task CloseAsync<TListenerViewModel, TResult>(TResult result)
+```
 
 In addition, these ViewModels are called when the page is closed (e.g. because the user is navigating back or forward).
   
