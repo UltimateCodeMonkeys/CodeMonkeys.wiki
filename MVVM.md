@@ -287,6 +287,8 @@ model.Id = 1234; // IsDirty is true
 model.ClearIsDirtyFlag(); // IsDirty is false
 ```
   
+## `LastPropertySet`
+  
 ## `CommitChanges()`
   
 ## `ResetChanges()`
