@@ -286,6 +286,10 @@ model.ResetChanges(); // IsDirty is true and Phone is string.Empty again
 model.Id = 1234; // IsDirty is true
 model.ClearIsDirtyFlag(); // IsDirty is false
 ```
-
+  
+## `CommitChanges()`
+  
+## `ResetChanges()`
+  
 # Attributes
 * overview and examples
