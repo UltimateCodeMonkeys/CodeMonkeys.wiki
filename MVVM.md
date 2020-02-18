@@ -261,7 +261,7 @@ public class ItemsListViewModel
   
 # Working with the [`ModelBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Models/ModelBase.cs)
 
-The `ModelBase` is an extension of the 
+The `ModelBase` is an extension of the [`BindingBase`](#BindingBase).
 
 # Attributes
 * overview and examples
