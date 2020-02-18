@@ -323,8 +323,11 @@ Is inherited: **yes**
   
 Indicates that this property's value relies on some other property (or properties).  
 This is the case for calculated properties like age.
+  
+In the following example, whenever `DateOfBirth` changes, the `PropertyChanged` event is also raised for `Age`.
 ```csharp
-public class Person
+public class Person :
+    ModelBase
 {
     public DateTime DateOfBirth
     {
@@ -332,21 +335,70 @@ public class Person
         set => SetValue(value);
     }
 
+    // we want a PropertyChanged event for Age whenever the DateOfBirth changes
     [DependsOn(nameof(DateOfBirth)]
     public int Age
     {
         get => return (DateTime.Now - DateOfBirth).Years;
     }
 }
-```
+``` 
   
 ## [`DontAffectIsDirty`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DontAffectIsDirty.cs)
 Target: **Property**  
 Can use multiple times: **no**  
 Is inherited: **yes**  
-
+  
+Use this attribute when you want `PropertyChanged` support for a property, but dont want it to affect your model's `IsDirty` flag.
+```csharp
+public class Item
+{
+    // IsDirty should not be set to true when IsSelected changes
+    [DontAffectIsDirty]
+    public bool IsSelected
+    {
+        get => return GetValue<bool>();
+        set => SetValue(value);
+    }
+}
+```
   
 ## [`SuppressNotifyPropertyChanged`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/SuppressNotifyPropertyChanged.cs)
 Target: **Class**, **Property**  
 Can use multiple times: **no**  
 Is inherited: **yes**  
+  
+This attribute prevents `PropertyChanged` events from being raised.
+You can use it on both classes and properties and can even disable the event for a whole class but exclude one property.
+```csharp
+public class Model
+{
+    // we dont want to raise a PropertyChanged event when Name changes
+    [SuppressNotifyPropertyChanged]
+    public string Name
+    {
+        get => return GetValue<string>();
+        set => SetValue(value);
+    }
+}
+-----------------------------------------------------------------------------
+// we dont want to raise a PropertyChanged event for any of Model's properties
+[SuppressNotifyPropertyChanged]
+public class Model
+{
+    ...
+}
+-----------------------------------------------------------------------------
+// we dont want to raise a PropertyChanged event for any of Model's properties...
+[SuppressNotifyPropertyChanged]
+public class Model
+{
+    // ... but we want one for Name
+    [SuppressNotifyPropertyChanged(false)]
+    public string Name
+    {
+        get => return GetValue<string>();
+        set => SetValue(value);
+    }
+}
+```
