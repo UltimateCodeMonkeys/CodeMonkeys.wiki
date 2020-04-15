@@ -8,6 +8,11 @@ The event aggregator can't be configured directly. But the `SubscriptionManager`
 
 The `SubscriptionManager` is responsible for auto-removing dead subscriptions. For that a action is triggered in intervals which removes them. 
 
+```csharp
+var options = new SubscriptionManagerOptions(20);
+var aggregator = new EventAggregator(options);
+```
+
 ### How to register a subscriber
 
 ### How to deregister a subscriber
