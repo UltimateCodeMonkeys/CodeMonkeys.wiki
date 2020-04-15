@@ -3,7 +3,7 @@ In this package you will find a event aggregator solution which can be used to c
 ## `EventAggregator`
 The `EventAggregator` class is the core class in the `CodeMonkeys.Messaging` package and is responsible for managing the subscribers and the message publication.
 
-### `SubscriptionManagerOptions`
+### How to configure the event aggregator
 
 ### How to register a subscriber
 
