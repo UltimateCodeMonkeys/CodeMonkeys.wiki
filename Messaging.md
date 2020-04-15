@@ -5,9 +5,10 @@ In this package you will find a event aggregator solution which can be used to c
   * [How to configure the event aggregator](#how-to-configure-the-event-aggregator)
   * [How to register a subscriber](#how-to-register-a-subscriber)
   * [How to deregister a subscriber](#how-to-deregister-a-subscriber)
-- [IEvent](#ievent)
-- [ISubscriber](#isubscriber)
-- [ISubscriberOf](#isubscriberof)
+- [Abstractions](#abstractions)
+  * [IEvent](#ievent)
+  * [ISubscriber](#isubscriber)
+  * [ISubscriberOf](#isubscriberof)
 
 ## `EventAggregator`
 The `EventAggregator` class is the core class in the `CodeMonkeys.Messaging` package and is responsible for managing the subscribers and the message publication.
@@ -30,8 +31,11 @@ var aggregator = new EventAggregator(options);
 
 ### How to deregister a subscriber
 
-## IEvent
+## Abstractions
 
-## ISubscriber
+### IEvent
+The `IEvent` interface must be implemented by types which should be send over the `EventAggregator.Publish` or `EventAggregator.PublishAsync` methods.
 
-## ISubscriberOf
+### ISubscriber
+
+### ISubscriberOf
