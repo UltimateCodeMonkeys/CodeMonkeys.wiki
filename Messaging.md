@@ -11,7 +11,7 @@ In this package you will find a event aggregator solution which can be used to c
   * [ISubscriberOf](#isubscriberof)
 
 ## `EventAggregator`
-The `EventAggregator` class is the core class in the `CodeMonkeys.Messaging` package and is responsible for managing the subscribers and the message publication.
+The `EventAggregator` class is the located in the `CodeMonkeys.Messaging` package and is responsible for managing event subscriptions and message publication.
 
 ### How to configure the event aggregator
 The event aggregator can't be configured directly. But the `SubscriptionManager` can be configured through the `EventAggregator` constructor which takes a `SubscriptionManagerOptions` parameter.
