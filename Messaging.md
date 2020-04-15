@@ -4,7 +4,9 @@ In this package you will find a event aggregator solution which can be used to c
 The `EventAggregator` class is the core class in the `CodeMonkeys.Messaging` package and is responsible for managing the subscribers and the message publication.
 
 ### How to configure the event aggregator
-The event aggregator can't be configured directly. Internally we are using a class called `SubscriptionManager` which checks in intervals which subscribers are still alive. Subscribers which are not alive are removed automatically.
+The event aggregator can't be configured directly. But the `SubscriptionManager` can be configured through the `EventAggregator` constructor which takes a `SubscriptionManagerOptions` parameter.
+
+The `SubscriptionManager` is responsible for auto-removing dead subscriptions. For that a action is triggered in intervals which removes them. 
 
 ### How to register a subscriber
 
