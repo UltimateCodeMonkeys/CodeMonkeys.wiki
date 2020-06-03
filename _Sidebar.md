@@ -1,3 +1,11 @@
+### [Dependency Injection](Dependency-Injection)
+[DryIoC](Dependency-Injection-DryIoC)
+
+[Ninject](Dependency-Injection-Ninject)
+
+### [Dialogs](Dialogs)
+[Xamarin.Forms](Dialogs-Xamarin)
+
 ### [Logging](Logging)
 [Batching](Logging-Batching)
 
@@ -7,7 +15,3 @@
 
 [File](Logging-File)
 
-### [Dependency Injection](Dependency-Injection)
-[DryIoC](Dependency-Injection-DryIoC)
-
-[Ninject](Dependency-Injection-Ninject)
