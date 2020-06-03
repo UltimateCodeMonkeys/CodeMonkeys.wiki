@@ -9,9 +9,9 @@
 [Xamarin.Forms](Dialogs-Xamarin)
 
 ### [Logging](Logging)
-[Batching](Logging-Batching)
+- [Batching](Logging-Batching)
 
-[Console](Logging-Console)
+- [Console](Logging-Console)
 
 [Debug](Logging-Debug)
 
