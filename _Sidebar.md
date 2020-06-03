@@ -1,9 +1,9 @@
 ### [Core](Core)
 
 ### [Dependency Injection](Dependency-Injection)
-[DryIoC](Dependency-Injection-DryIoC)
+- [DryIoC](Dependency-Injection-DryIoC)
 
-[Ninject](Dependency-Injection-Ninject)
+- [Ninject](Dependency-Injection-Ninject)
 
 ### [Dialogs](Dialogs)
 [Xamarin.Forms](Dialogs-Xamarin)
@@ -13,15 +13,15 @@
 
 - [Console](Logging-Console)
 
-[Debug](Logging-Debug)
+- [Debug](Logging-Debug)
 
-[File](Logging-File)
+- [File](Logging-File)
 
 ### [MVVM](MVVM)
 
 ### [Messaging](Messaging)
 
 ### [Navigation](Navigation)
-[Xamarin.Forms](Navigation-Xamarin)
+- [Xamarin.Forms](Navigation-Xamarin)
 
 [WPF](Navigation-WPF)
