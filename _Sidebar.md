@@ -6,7 +6,7 @@
 - [Ninject](Dependency-Injection-Ninject)
 
 ### [Dialogs](Dialogs)
-[Xamarin.Forms](Dialogs-Xamarin)
+- [Xamarin.Forms](Dialogs-Xamarin)
 
 ### [Logging](Logging)
 - [Batching](Logging-Batching)
