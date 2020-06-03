@@ -1,4 +1,4 @@
-#### [Logging](Logging)
+### [Logging](Logging)
 [Batching](Logging-Batching)
 
 [Console](Logging-Console)
@@ -7,7 +7,7 @@
 
 [File](Logging-File)
 
-#### [Dependency Injection](Dependency-Injection)
- [DryIoC](Dependency-Injection-DryIoC)
+### [Dependency Injection](Dependency-Injection)
+[DryIoC](Dependency-Injection-DryIoC)
 
- [Ninject](Dependency-Injection-Ninject)
+[Ninject](Dependency-Injection-Ninject)
