@@ -18,6 +18,11 @@
 - [File](Logging-File)
 
 ### [MVVM](MVVM)
+- [PropertyChanged](MVVM-PropertyChanged)
+
+- [Models](MVVM-Models)
+
+- [ViewModels](MVVM-ViewModels)
 
 ### [Messaging](Messaging)
 
