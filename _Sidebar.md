@@ -1,4 +1,4 @@
-#### [Dependency Injection]()
- [DryIoC](CodeMonkeys.DialogService.Xamarin.Forms)
+#### [Dependency Injection](Dependency-Injection)
+ [DryIoC](Dependency-Injection-DryIoC)
 
- [Ninject](CodeMonkeys.ViewModelNavigation.Xamarin.Forms)
+ [Ninject](Dependency-Injection-Ninject)
