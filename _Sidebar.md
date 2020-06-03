@@ -17,6 +17,8 @@
 
 - [File](Logging-File)
 
+- [Extending with 3rd Party](Logging-Extending)
+
 ### [MVVM](MVVM)
 - [PropertyChanged](MVVM-PropertyChanged)
 
