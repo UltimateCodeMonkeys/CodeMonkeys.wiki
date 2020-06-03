@@ -24,4 +24,4 @@
 ### [Navigation](Navigation)
 - [Xamarin.Forms](Navigation-Xamarin)
 
-[WPF](Navigation-WPF)
+- [WPF](Navigation-WPF)
