@@ -10,7 +10,7 @@ The `CodeMonkeys.Logging.Console` package contains the implementation to write l
 |---|---|---|---|
 |ColorizeOutput|bool|Flag which indicates if the console output should be colorized depending on the log level.|true|
 
-How to set it:
+### How to use
 ```csharp
 ConsoleLogService.Options.ColorizeOutput = false;
 ```
