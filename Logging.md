@@ -64,17 +64,3 @@ The error level is used for errors and exceptions that cannot be handled. These 
 
 ### Critical
 This level is used for failures that require immediate attention.
-
-<br>
-
-## Getting started
-
-### Creating a `LogService` instance
-A instance of the `LogService` can be created through the static LogServiceFactory.
-
-Example:
-```csharp
-var service = LogServiceFactory.Create<ExampleClass, ConsoleProvider>()
-
-service.Debug("Hello CodeMonkeys!");
-```
