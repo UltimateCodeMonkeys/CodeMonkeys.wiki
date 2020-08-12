@@ -7,28 +7,88 @@ The `CodeMonkeys.Logging` package provides a variety of different logging featur
 **For advanced use cases it is recommend to use a dedicated 3rd party logging framework.**
 
 * [Getting started](#getting-started)
-  * [Setup the factory](#setup-the-factory)
+  * [Prepare the factory](#prepare-the-factory)
   * [Create a log service](#create-a-log-service)
-  * [Use it](#use-it)
+  * [Working with the log service](#working-with-the-log-service)
+    * [Log methods](#log-methods)
+    * [Changing the behavior](#changing-the-behavior)
 * [Configuration](#configuration)
+* [Extension methods](#extension-methods)
 * [Log levels](#log-levels)
 
 ## Getting started
 
-### Setup the factory
+### Prepare the factory
+The `LogServiceFactory` is the central class when it's about creating and managing the log service creation. Here you can create service instances and also register new log targets.  
+  
+But let's see a sample:
+
+```csharp
+class Program
+{
+    static void Main(string[] args)
+    {
+        // Adds file logging with default configuration
+        LogServiceFactory.Instance.AddFile();
+
+        // Adds debug logging with default configuration
+        LogServiceFactory.Instance.AddDebug();
+
+        // Adds console logging with default configuration
+        LogServiceFactory.Instance.AddConsole();
+    }
+}
+```
 
 ### Create a log service
 
-### Use it
+```csharp
+class Program
+{
+    static void Main(string[] args)
+    {
+        ...
+        // Creates a logger which will log to file, debug and console
+        var logger = LogServiceFactory.Instance.Create(nameof(Program));
+    }
+}
+```
+
+**Important:** When you create a logger via the factory the implementation of it is always a composition from the previously registered services.
+
+### Working with the log service
+
+#### Log methods
+The service has methods for all the levels mentioned in the section [Log levels](#log-levels). Just use the overload that suits you best.
+
+#### Changing the behavior
+The behavior of the service can be changed over a static property. You can find more about it in section ([Configuration](#configuration)).
+  
+To disable the entire composition of a log service instance you can just set the `IsEnabled` property to false.  
+To only disable a specific service contained in the composition you can do the following:
+```csharp
+// disable
+logger.DisableScopedService<DebugLogService>();
+// or
+logger.DisableDebugLogging();
+
+// enable
+logger.EnableScopedService<DebugLogService>();
+// or
+logger.EnableDebugLogging();
+
+```
 
 ## Configuration
+
+Every log service implementation has a static property with which you can control the configuration f
 
 ## Log levels
 
 ### Trace
 Trace level is used for information that's valuable only to a developer debugging an issue. Because these messages may contain sensitive application data we recommend to to __disable this level in production.__
 
-Example:  
+Sample:  
 ``` 
 SecretApi: { Name: "example", key: "exampleKey" }
 ```
@@ -36,7 +96,7 @@ SecretApi: { Name: "example", key: "exampleKey" }
 ### Debug
 Debug level is used for information that has short-term usefulness during development and debugging. We recommend to __disable this level in production__ due to high volume of logs.
 
-Example:
+Sample:
 ```csharp
 LogService.Debug($"ENTER {method}");
 ...
@@ -46,7 +106,7 @@ LogService.Debug($"LEAVE {method}");
 ### Info
 Info level is used for tracking the general flow of the application.
 
-Example:
+Sample:
 ```csharp
 LogService.Info($"Read configuration file at path: {path}");
 ```
@@ -54,7 +114,7 @@ LogService.Info($"Read configuration file at path: {path}");
 ### Warning
 The warning level is used for abnormal or unexpected events in the application flow. This can include errors or other conditions that don't cause the application to stop, but which may need to be investigated. Handled exceptions are a common place to use this level.
 
-Example:
+Sample:
 ```csharp
 LogService.Warning($"FileNotFoundException for file example.txt");
 ```
