@@ -3,7 +3,7 @@ This package contains default MVVM implementations like `PropertyChanged` and so
   
   
   
-# `BindingBase`
+## `BindingBase`
 The [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/PropertyChanged/BindingBase/BindingBase.cs) is our default `INotifyPropertyChanged` implementation.
 
 * implementation of `INofityPropertyChanged`
@@ -14,7 +14,7 @@ The [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/
 * automatically updating `ICommand.CanExecute` if there is any `ICommand` in the class
   
   
-## How to create a property
+### How to declare a property the CodeMonkeys-way
 ```csharp
 public class Model :
     BindingBase
@@ -57,7 +57,7 @@ public class Model :
 }
 ```
   
-## Using our `ICommand` implementations
+### Using our `ICommand` implementations
 
 The namespace of our `Commands` is `CodeMonkeys.MVVM.Commands`, so your `using` directive would look like this:
 
@@ -65,7 +65,7 @@ The namespace of our `Commands` is `CodeMonkeys.MVVM.Commands`, so your `using` 
 using CodeMonkeys.MVVM.Commands;
 ```
 
-### 1. Keeping it simple: [`Command`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/Command.cs)
+#### 1. Keeping it simple: [`Command`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/Command.cs)
 ```csharp
 public class LoginViewModel
 {
@@ -93,7 +93,7 @@ public class LoginViewModel
 }
 ```
   
-### 2. Defining the parameter type: [`Command<TParameter>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/CommandT.cs)
+#### 2. Defining the parameter type: [`Command<TParameter>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/CommandT.cs)
 ```csharp
 public class ItemsListViewModel
 {
@@ -109,7 +109,7 @@ public class ItemsListViewModel
 }
 ```
   
-### 3. Want to do some asynchronous stuff? [`AsyncCommand`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/AsyncCommand.cs)
+#### 3. Want to do some asynchronous stuff? [`AsyncCommand`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/AsyncCommand.cs)
 ```csharp
 public class LoginViewModel
 {
@@ -119,7 +119,7 @@ public class LoginViewModel
 }
 ```
   
-### 4. Async and defined: [`AsyncCommand<TParameter>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/AsyncCommandT.cs)
+#### 4. Async and defined: [`AsyncCommand<TParameter>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Commands/AsyncCommandT.cs)
 ```csharp
 public class ItemsListViewModel
 {
@@ -135,10 +135,10 @@ public class ItemsListViewModel
 }
 ```
   
-# Attributes
+## Attributes
 In the namespace `CodeMonkeys.MVVM.Attributes` we provide you some functionality to adapt the `INotifyPropertyChanged` process to your needs:
 
-## [`DependsOn`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DependsOn.cs)
+### [`DependsOn`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DependsOn.cs)
 Target: **Property**  
 Can use multiple times: **yes**  
 Is inherited: **yes**  
@@ -166,7 +166,7 @@ public class Person :
 }
 ``` 
   
-## [`DontAffectIsDirty`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DontAffectIsDirty.cs)
+### [`DontAffectIsDirty`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/DontAffectIsDirty.cs)
 Target: **Property**  
 Can use multiple times: **no**  
 Is inherited: **yes**  
@@ -185,7 +185,7 @@ public class Item
 }
 ```
   
-## [`SuppressNotifyPropertyChanged`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/SuppressNotifyPropertyChanged.cs)
+### [`SuppressNotifyPropertyChanged`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Attributes/SuppressNotifyPropertyChanged.cs)
 Target: **Class**, **Property**  
 Can use multiple times: **no**  
 Is inherited: **yes**  
