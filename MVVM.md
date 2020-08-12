@@ -25,6 +25,13 @@ public class Model :
         set => SetValue(value);
     }
 
+    // property with default value
+    public Guid ID
+    {
+        get => return GetValue(Guide.NewGuid());
+        set => SetValue(value);
+    }
+
     // add custom PropertyChanged handler
     public DateTime DateOfBirth
     {
@@ -35,13 +42,13 @@ public class Model :
 
     // add custom PropertyChanged handler
     // and custom PropertyChanging handler
-    public Guid Id
+    public int ZipCode
     {
-        get => return GetValue<Guid>();
-        set => SetValue(value, OnIdChanged, OnIdChanging);
+        get => return GetValue<int >();
+        set => SetValue(value, OnZipCodeChanged, OnZipCodeChanging);
     }
-    private void OnIdChanged (object sender, PropertyChangedEventArgs eventArgs) { ... }
-    private void OnIdChanging (object sender, PropertyChangingEventArgs eventArgs) { ... }
+    private void OnZipCodeChanged(object sender, PropertyChangedEventArgs eventArgs) { ... }
+    private void OnZipCodeChanging(object sender, PropertyChangingEventArgs eventArgs) { ... }
 
     // add custom PropertyChanged action
     public string Url
