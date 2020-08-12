@@ -1,68 +1,6 @@
 This package contains default MVVM implementations like `PropertyChanged` and some "convenience implementations" to make life a little easier.
   
   
-  
-## [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/PropertyChanged/BindingBase/BindingBase.cs)
-The `BindingBase` is our default `INotifyPropertyChanged` implementation.
-
-* implementation of `INofityPropertyChanged`
-* convenient methods `GetValue` and `SetValue` to easily declare a property and use `INotifyPropertyChanged`
-* `INotifyPropertyChanged` for nested classes
-* `INotifyPropertyChanged` for dependent properties (e.g. update message for `Age` property when `DateOfBirth` has changed)
-* controlling the `INotifyPropertyChanged` events via attributes
-* automatically updating `ICommand.CanExecute` if there is any `ICommand` in the class
-  
-  
-### How to declare a property the CodeMonkeys-way
-```csharp
-public class Model :
-    BindingBase
-{
-    // simple property with PropertyChanged support
-    public string Name
-    {
-        get => return GetValue<string>();
-        set => SetValue(value);
-    }
-
-    // property with default value
-    public Guid ID
-    {
-        get => return GetValue(Guid.NewGuid());
-        set => SetValue(value);
-    }
-
-    // add custom PropertyChanged handler
-    public DateTime DateOfBirth
-    {
-        get => return GetValue<DateTime>();
-        set => SetValue(value, OnDateOfBirthChanged);
-    }
-    private void OnDateOfBirthChanged (object sender, PropertyChangedEventArgs eventArgs) { ... }
-
-    // add custom PropertyChanged handler
-    // and custom PropertyChanging handler
-    public int ZipCode
-    {
-        get => return GetValue<int >();
-        set => SetValue(value, OnZipCodeChanged, OnZipCodeChanging);
-    }
-    private void OnZipCodeChanged(object sender, PropertyChangedEventArgs eventArgs) { ... }
-    private void OnZipCodeChanging(object sender, PropertyChangingEventArgs eventArgs) { ... }
-
-    // add custom PropertyChanged action
-    public string Url
-    {
-        get => return GetValue<string>();
-        set => SetValue(value, (url) => 
-            {
-                if (!url.EndsWith('/'))
-                    url += "/";
-            });
-    }
-}
-```
-  
 ### Using our `ICommand` implementations
 
 The namespace of our implementations is `CodeMonkeys.MVVM.Commands`, so your `using` directive would look like this:
