@@ -1,5 +1,5 @@
 # Overview
-In this package contains default MVVM implementations like `PropertyChanged` and some "convenience implementations" to make life a little easier.
+This package contains default MVVM implementations like `PropertyChanged` and some "convenience implementations" to make life a little easier.
   
   
   
