@@ -4,6 +4,8 @@
 
 The `CodeMonkeys.Logging.Batching` contains mechanisms to process log messages in batches. It is the base for the `CodeMonkeys.Logging.File` package.
 
+* [Options](#options)
+
 ## Options
 
 |Name|Type|Description|Default value|
