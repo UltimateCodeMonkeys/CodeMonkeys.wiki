@@ -11,5 +11,5 @@ The abstract `BatchLogService` class has a background queue which stores the log
 |Name|Type|Description|Default value|
 |---|---|---|---|
 |FlushPeriod|TimeSpan|The period after which log messages will passed to the `PublishMessageBatch` method.|5 seconds|
-|BatchCapacity|int?|The maximum number of items to include in a single batch.|50 (null for no limit)|
-|QueueCapacity|int?|The maximum number of items in the background queue.|1000 (null for no limit)|
+|BatchCapacity|int?|The maximum number of items to include in a single batch.|50 - `null` for no limit|
+|QueueCapacity|int?|The maximum number of items in the background queue.|1000 - `null` for no limit|
