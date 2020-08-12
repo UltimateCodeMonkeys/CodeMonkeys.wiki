@@ -1,1 +1,119 @@
-TBD
+# Overview of the different base classes
+  
+## 1. The basic one: [`ViewModelBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/ViewModelBase.cs)
+  
+This is a very basic implementation and just provides a property `public bool IsInitialized` to state wether this instance has been set up using the `InitializeAsync` method.
+This method is automatically invoked when creating instances using the `ViewModelFactory`.
+
+Example usage:
+```csharp
+public class CalendarViewModel :
+    ViewModelBase
+{
+    public override async Task InitializeAsync()
+    {
+        // some async logic like database access here...
+    }
+}
+```
+  
+## 2. The model-dependent one: [`ViewModelBase<TModel>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/ViewModelBaseT.cs)
+  
+The generic implementation extends the `ViewModelBase` by providing the `InitializeAsync<TModel>(TModel model)` method. This way it is possible to initialise your ViewModel instance directly with a model that is necessary for the instance anyways.
+
+Example usage:
+```csharp
+public class DetailsViewModel :
+    ViewModelBase<Item>,
+    IDetailsViewModel
+{
+    public Item Item
+    {
+        get => return GetValue<Item>();
+        private set => SetValue(value);
+    }
+    public override async Task InitializeAsync(Item model)
+    {
+        Item = model;
+    }
+}
+
+// Navigation example:
+navigationService.ShowAsync<IDetailsViewModel, Item>(selectedItem);
+```
+  
+  
+### 3. Simplified navigation: [`Navigation.ViewModelBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBase.cs)
+
+The implementations in the namespace `CodeMonkeys.MVVM.ViewModels.Navigation` are making navigating between ViewModels much easier since there is no need to store and call the `IViewModelNavigationService` instance every time.
+Instead, these ViewModel implementations are resolving an instance of the service itself and encapsulating the most common methods:
+```csharp
+public async Task ShowAsync<TDestinationViewModel>
+```
+```csharp
+public async Task CloseAsync()
+```
+```csharp
+public async Task CloseAsync<TListenerViewModel>()
+```
+```csharp
+public async Task CloseAsync<TListenerViewModel, TResult>(TResult result)
+```
+
+In addition, these ViewModels are called when the page is closed (e.g. because the user is navigating back or forward).
+  
+Please note that the `CloseAsync` method only works when registering specific ViewModel type to specific View type at navigation service bootstrap (e.g. `NavigationService.Register<MainViewModel, MainView>();`).  
+If you want to use interfaces for registration, you have to use the [`Navigation.ViewModelBase<TInterface>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBaseT.cs).
+  
+```csharp
+// CodeMonkeys.MVVM.ViewModels.ViewModelBase:
+public class ItemListViewModel :
+    CodeMonkeys.MVVM.ViewModels.ViewModelBase 
+{
+    private readonly IViewModelNavigationService _navigationService;
+
+    public ICommand ItemSelected => new AsyncCommand<Item>(HandleItemSelected);
+
+    public ItemListViewModel(IViewModelNavigationService navigationService)
+    {
+        _navigationService = navigationService;
+    }
+
+    private async Task HandleItemSelected (Item selectedItem)
+    {
+        _navigationService.ShowAsync<IItemDetailsViewModel, Item>(selectedItem);
+    }
+}
+
+// CodeMonkeys.MVVM.ViewModels.Navigation.ViewModelBase:
+public class ItemListViewModel : 
+    CodeMonkeys.MVVM.ViewModels.Navigation.ViewModelBase
+{
+    public ICommand ItemSelected => new AsyncCommand<Item>(HandleItemSelected);
+
+    private async Task HandleItemSelected (Item selectedItem)
+    {
+        ShowAsync<IItemDetailsViewModel, Item>(selectedItem);
+    }
+}
+```
+
+Note that there is also a "navigation implementation" of the [`ViewModelBase<TModel>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/ViewModelBaseT.cs).
+It is also located in the `CodeMonkeys.MVVM.ViewModels.Navigation` namespace and called [`ViewModelBase<TInterface, TModel>`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/ViewModels/Navigation/ViewModelBaseTT.cs)
+
+# The [`ViewModelFactory`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/Factories/ViewModelFactory.cs)
+You can find the `ViewModelFactory` in the namespace `CodeMonkeys.MVVM.Factories`.
+In order to use the factory, you need to configure it calling the `ViewModelFactory.Configure` method and passing an `IDependencyResolver` instance and optionally an `ILogService` instance, too.
+  
+After setting up the factory, you are able to create ViewModel instances with it, using one of the following methods:
+```csharp
+public static TViewModelInterface Resolve<TViewModelInterface>(bool initialize = true)
+```
+```csharp
+public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface>(bool initialize = true)
+```
+```csharp
+public static async Task<TViewModelInterface> ResolveAsync<TViewModelInterface, TModel>(TModel model)
+```
+  
+The `bool initialize = true` parameter indicates wether the `Initialize` method of your `IViewModel` should be called.
