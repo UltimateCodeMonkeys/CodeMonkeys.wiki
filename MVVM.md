@@ -2,8 +2,8 @@ This package contains default MVVM implementations like `PropertyChanged` and so
   
   
   
-## `BindingBase`
-The [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/PropertyChanged/BindingBase/BindingBase.cs) is our default `INotifyPropertyChanged` implementation.
+## [`BindingBase`](https://github.com/UltimateCodeMonkeys/CodeMonkeysMVVM/blob/develop/src/MVVM/PropertyChanged/BindingBase/BindingBase.cs)
+The `BindingBase` is our default `INotifyPropertyChanged` implementation.
 
 * implementation of `INofityPropertyChanged`
 * convenient methods `GetValue` and `SetValue` to easily declare a property and use `INotifyPropertyChanged`
