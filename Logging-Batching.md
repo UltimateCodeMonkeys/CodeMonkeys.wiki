@@ -2,7 +2,7 @@
 
 [![Nuget](https://img.shields.io/nuget/v/CodeMonkeys.Logging.Batching.svg?style=flat-square)](https://www.nuget.org/packages/CodeMonkeys.Logging.Batching/)
 
-The `CodeMonkeys.Logging.Batching` contains mechanisms to process log messages in batches. It is the base for the `CodeMonkeys.Logging.File` package.
+The `CodeMonkeys.Logging.Batching` package contains mechanisms to process log messages in batches. It is the base for the `CodeMonkeys.Logging.File` package.
   
 The abstract `BatchLogService` class has a background queue which stores the log messages in-memory. When the timeout which was specified in the `Options.FlushPeriod` property is reached the abstract method `PublishMessageBatch` is called.
 
