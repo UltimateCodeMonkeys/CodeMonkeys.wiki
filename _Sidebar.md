@@ -17,7 +17,7 @@
 
 - [File](Logging-File)
 
-- [Custom](Logging-Custom)
+- [Extending the capabilities](Logging-Custom)
 
 ### [MVVM](MVVM)
 - [PropertyChanged](MVVM-PropertyChanged)
