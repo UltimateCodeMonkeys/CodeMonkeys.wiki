@@ -28,7 +28,7 @@ public class Model :
     // property with default value
     public Guid ID
     {
-        get => return GetValue(Guide.NewGuid());
+        get => return GetValue(Guid.NewGuid());
         set => SetValue(value);
     }
 
@@ -65,7 +65,7 @@ public class Model :
   
 ### Using our `ICommand` implementations
 
-The namespace of our `Commands` is `CodeMonkeys.MVVM.Commands`, so your `using` directive would look like this:
+The namespace of our implementations is `CodeMonkeys.MVVM.Commands`, so your `using` directive would look like this:
 
 ```csharp
 using CodeMonkeys.MVVM.Commands;
@@ -88,14 +88,14 @@ public class LoginViewModel
     }
 
     public ICommand ClearUserNameCommand => new Command(() => UserName = string.Empty);
-    public ICommand ClearPasswordCommand { get; private set; }    
+    public ICommand ClearPasswordCommand { get; }    
 
     public LoginViewModel()
     {
-        ClearPasswordCommand = new Command(ClearPasswordField);
+        ClearPasswordCommand = new Command(ResetPassword);
     }
 
-    private void ClearPasswordField() { ... }
+    private void ResetPassword() { ... }
 }
 ```
   
