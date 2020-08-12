@@ -12,3 +12,8 @@ The `CodeMonkeys.Logging.File` package contains the implementation to write log 
 |MaxFileSize|int?|||
 |MaxFilesToRetain|int?|||
 |Directory|string|||
+
+### How to set a option property
+```csharp
+FileLogService.Options.Extension = "log";
+```
