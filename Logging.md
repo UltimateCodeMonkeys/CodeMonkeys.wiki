@@ -6,9 +6,24 @@ The `CodeMonkeys.Logging` package provides a variety of different logging featur
   
 **For advanced use cases it is recommend to use a dedicated 3rd party logging framework.**
 
-* [Log level](#log-level)
+* [Getting started](#getting-started)
+  * [Setup the factory](#setup-the-factory)
+  * [Create a log service](#create-a-log-service)
+  * [Use it](#use-it)
+* [Configuration](#configuration)
+* [Log levels](#log-levels)
 
-## Log level
+## Getting started
+
+### Setup the factory
+
+### Create a log service
+
+### Use it
+
+## Configuration
+
+## Log levels
 
 ### Trace
 Trace level is used for information that's valuable only to a developer debugging an issue. Because these messages may contain sensitive application data we recommend to to __disable this level in production.__
