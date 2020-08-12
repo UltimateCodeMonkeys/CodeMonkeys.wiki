@@ -7,10 +7,10 @@ The `CodeMonkeys.Logging.File` package contains the implementation to write log 
 ## Options
 |Name|Type|Description|Default value|
 |---|---|---|---|
-|FileNamePrefix|string|||
-|Extension|string|||
-|MaxFileSize|int?|||
-|MaxFilesToRetain|int?|||
+|FileNamePrefix|string|The file name prefix used when creating log files.|log-`DateTime.Now.ToShortDateString()`
+|Extension|string|The file extension of the log files.|txt|
+|MaxFileSize|int?|The max size of a log file in bytes.||
+|MaxFilesToRetain|int?|The maximum retained file count.||
 |Directory|string|||
 
 ### How to set a option property
