@@ -7,18 +7,17 @@ The `CodeMonkeys.Logging` package provides a variety of different logging featur
 **For advanced use cases it is recommend to use a dedicated 3rd party logging framework.**
 
 * [Getting started](#getting-started)
-  * [Prepare the factory](#prepare-the-factory)
-  * [Create a log service](#create-a-log-service)
-  * [Working with the log service](#working-with-the-log-service)
+  * [Preparing the factory](#preparing-the-factory)
+  * [Creating a log service](#creating-a-log-service)
+  * [Using the log service instance](#using-the-log-service-instance)
     * [Log methods](#log-methods)
     * [Changing the behavior](#changing-the-behavior)
-* [Configuration](#configuration)
-* [Extension methods](#extension-methods)
+* [Options](#options)
 * [Log levels](#log-levels)
 
 ## Getting started
 
-### Prepare the factory
+### Preparing the factory
 The `LogServiceFactory` is the central class when it's about creating and managing the log service creation. Here you can create service instances and also register new log targets.  
   
 But let's see a sample:
@@ -40,7 +39,7 @@ class Program
 }
 ```
 
-### Create a log service
+### Creating a log service
 
 ```csharp
 class Program
@@ -56,13 +55,13 @@ class Program
 
 **Important:** When you create a logger via the factory the implementation of it is always a composition from the previously registered services.
 
-### Working with the log service
+### Using the log service instance
 
 #### Log methods
 The service has methods for all the levels mentioned in the section [Log levels](#log-levels). Just use the overload that suits you best.
 
 #### Changing the behavior
-The behavior of the service can be changed over a static property. You can find more about it in section ([Configuration](#configuration)).
+The behavior of the service can be changed over a static property. You can find more about it in the section [Options](#options).
   
 To disable the entire composition of a log service instance you can just set the `IsEnabled` property to false.  
 To only disable a specific service contained in the composition you can do the following:
@@ -76,12 +75,16 @@ logger.DisableDebugLogging();
 logger.EnableScopedService<DebugLogService>();
 // or
 logger.EnableDebugLogging();
-
 ```
 
-## Configuration
+## Options
+Every log service implementation has a static `Options` property with which you can control the behavior of it. Please refer to the corresponding wiki page to see the log service specific options.
 
-Every log service implementation has a static property with which you can control the configuration f
+The abstract `LogOptions` base class has the following properties:
+|Name|Type|Description|Default value|
+|---|---|---|---|
+|MinLevel|LogLevel|All log messages below this level are ignored.|LogLevel.Info|
+|TimestampFormat|string|The timestamp format used for the log messages.|yyyy-MM-dd HH:mm:ss|
 
 ## Log levels
 
