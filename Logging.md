@@ -91,7 +91,7 @@ The abstract `LogOptions` base class has the following properties:
 ### Trace
 Trace level is used for information that's valuable only to a developer debugging an issue. Because these messages may contain sensitive application data we recommend to to __disable this level in production.__
 
-Sample:  
+**Sample:**  
 ``` 
 SecretApi: { Name: "example", key: "exampleKey" }
 ```
@@ -99,7 +99,7 @@ SecretApi: { Name: "example", key: "exampleKey" }
 ### Debug
 Debug level is used for information that has short-term usefulness during development and debugging. We recommend to __disable this level in production__ due to high volume of logs.
 
-Sample:
+**Sample:**
 ```csharp
 LogService.Debug($"ENTER {method}");
 ...
@@ -109,7 +109,7 @@ LogService.Debug($"LEAVE {method}");
 ### Info
 Info level is used for tracking the general flow of the application.
 
-Sample:
+**Sample:**
 ```csharp
 LogService.Info($"Read configuration file at path: {path}");
 ```
@@ -117,7 +117,7 @@ LogService.Info($"Read configuration file at path: {path}");
 ### Warning
 The warning level is used for abnormal or unexpected events in the application flow. This can include errors or other conditions that don't cause the application to stop, but which may need to be investigated. Handled exceptions are a common place to use this level.
 
-Sample:
+**Sample:**
 ```csharp
 LogService.Warning($"FileNotFoundException for file example.txt");
 ```
