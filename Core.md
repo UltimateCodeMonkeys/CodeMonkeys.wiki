@@ -32,4 +32,4 @@ Activator.CreateInstance(
 ### Property
 
 ## TaskHelper
-
+The `TaskHelper` is internally used to call the async `InitializeAsync` method of types which implement the `IViewModel` interface. It offers different overloads to work with it.
