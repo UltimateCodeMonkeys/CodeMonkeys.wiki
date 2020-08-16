@@ -18,7 +18,7 @@ var container2 = DryFactory.CreateInstance(logger );
 ```
 
 **Important:** 
-By default, we disable the use of `System.Reflection.Emit` because on iOS it will not work. The linker is striping the entire namespace which will otherwise lead to problems.
+By default, we disable the use of `System.Reflection.Emit` because on iOS it will not work. The linker is striping the entire namespace when building.
 
 You can control this behavior with the optional parameter `allowReflectionEmit`:
 ```
