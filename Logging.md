@@ -86,8 +86,6 @@ The abstract `LogOptions` base class has the following properties:
 |MinLevel|LogLevel|All log messages below this level are ignored.|LogLevel.Info|
 |TimestampFormat|string|The timestamp format used for the log messages.|yyyy-MM-dd HH:mm:ss|
 
-### How to set a option
-
 ## Log levels
 
 ### Trace
