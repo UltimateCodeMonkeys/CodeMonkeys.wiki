@@ -20,7 +20,7 @@ var container2 = DryFactory.CreateInstance(logger );
 **Important:** 
 By default, we disable the use of `System.Reflection.Emit` because on iOS it will not work. The linker is striping the entire namespace which will otherwise lead to problems.
 
-You can control this behavior with a optional parameter:
+You can control this behavior with the optional parameter `allowReflectionEmit`:
 ```
 CreateInstance(
     bool allowReflectionEmit = false)
