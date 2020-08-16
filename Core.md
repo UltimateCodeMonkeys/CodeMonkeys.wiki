@@ -2,7 +2,7 @@
 
 [![Nuget](https://img.shields.io/nuget/v/CodeMonkeys.Core.svg?style=flat-square)](https://www.nuget.org/packages/CodeMonkeys.Core/)
 
-The `CodeMonkeys.Core` package mostly contains interfaces and helper classes which are used by the other framework packages.
+The `CodeMonkeys.Core` package contains interfaces and helper classes which are used by the other framework packages.
 
 ## Activator
 Instead of the `System.Activator` class we are using an lambda expression based Activator class for instantiating objects on runtime. The Activator is used by the `CodeMonkeys.Navigation.*` and the `CodeMonkeys.DependencyInjection` package.
