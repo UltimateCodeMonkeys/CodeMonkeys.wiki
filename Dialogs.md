@@ -5,7 +5,7 @@
 The `CodeMonkeys.Dialogs` package contains the interfaces and abstractions for the platform specific `CodeMonkeys.Dialogs.*` packages.
 
 ## Options
-Every log service implementation has a static `Options` property with which you can control the behavior of it. Please refer to the corresponding wiki page to see the log service specific options.
+The `DialogService` has a static `Options` property with which you can control the service behavior. Please refer to the corresponding wiki page to see the implementation specific options.
 
 The `DialogOptions` class has the following properties:
 |Name|Type|Description|Default value|
@@ -15,3 +15,6 @@ The `DialogOptions` class has the following properties:
 |DefaultDeclineLabel|string|The text which is shown to decline a dialog.|"Cancel"|
 
 ### How to set a option property
+```csharp
+DialogService.Options.DefaultCloseLabel = "Close";
+```
