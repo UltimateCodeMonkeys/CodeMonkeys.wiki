@@ -22,6 +22,10 @@ By default, we disable the use of `System.Reflection.Emit` because on iOS it wil
 
 You can control this behavior with a optional parameter:
 ```
-CreateInstance(bool allowReflectionEmit = false)
-CreateInstance(ILogService logService, bool allowReflectionEmit = false)
+CreateInstance(
+    bool allowReflectionEmit = false)
+
+CreateInstance(
+    ILogService logService, 
+    bool allowReflectionEmit = false)
 ```
