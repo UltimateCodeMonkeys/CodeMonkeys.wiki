@@ -5,6 +5,8 @@
 
 - [Ninject](Dependency-Injection-Ninject)
 
+- [Custom](Dependency-Injection-Custom)
+
 ### [Dialogs](Dialogs)
 - [Xamarin.Forms](Dialogs-Xamarin)
 
