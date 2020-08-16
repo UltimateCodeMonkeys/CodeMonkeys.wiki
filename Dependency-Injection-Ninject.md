@@ -6,10 +6,9 @@ The `CodeMonkeys.DependencyInjection.Ninject` package is our framework abstracti
 
 ## How to work with it?
 
-Using the abstraction is easy. You just need to call the factory method `CreateInstance` to get a container instance. Like this:
+Using the abstraction is pretty straightforward. You just need to call the factory method `CreateInstance` to get a container instance. Like this:
 
 ```csharp
-using CodeMonkeys.DependencyInjection.Ninject;
 
 // Will return a instance which uses DryIoc internally
 var container = NinjectFactory.CreateInstance();
