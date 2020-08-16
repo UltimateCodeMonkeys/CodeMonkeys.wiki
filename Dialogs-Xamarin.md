@@ -4,5 +4,14 @@
 
 The `CodeMonkeys.Dialogs.Xamarin.Forms` package contains the implementation for the `DialogService` for the Xamarin.Forms platform.
 
+## How to work with it?
+
+```csharp
+using CodeMonkeys.Dialogs.Xamarin.Forms;
+
+var service = new DialogService();
+service.ShowAlertAsync("MyTitle", "MyMessage");
+```
+
 ## Options
 No options available.
