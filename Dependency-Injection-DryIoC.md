@@ -2,7 +2,7 @@
 
 [![Nuget](https://img.shields.io/nuget/v/CodeMonkeys.DependencyInjection.DryIoC.svg?style=flat-square)](https://www.nuget.org/packages/CodeMonkeys.DependencyInjection.DryIoC/)
 
-The `CodeMonkeys.DependencyInjection.DryIoC` package is our framework abstraction for the widely known [DryIoc](https://github.com/dadhi/DryIoc) container.
+The `CodeMonkeys.DependencyInjection.DryIoC` package is our framework abstraction for the widely known [DryIoc](https://github.com/dadhi/DryIoc) dependency injection container.
 
 ## How to work with it?
 
