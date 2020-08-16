@@ -6,11 +6,9 @@ The `CodeMonkeys.DependencyInjection.DryIoC` package is our framework abstractio
 
 ## How to work with it?
 
-Using the abstraction is easy. You just need to call the factory method `CreateInstance` to get a container instance. Like this:
+Using the abstraction is pretty straightforward. You just need to call the factory method `CreateInstance` to get a container instance. Like this:
 
 ```csharp
-using CodeMonkeys.DependencyInjection.DryIoC;
-
 // Will return a instance which uses DryIoc internally
 var container = DryFactory.CreateInstance();
 
