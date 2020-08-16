@@ -10,8 +10,8 @@ Every log service implementation has a static `Options` property with which you 
 The `DialogOptions` class has the following properties:
 |Name|Type|Description|Default value|
 |---|---|---|---|
-|DefaultCloseLabel|string|All log messages below this level are ignored.|"OK"|
-|DefaultConfirmLabel|string|The timestamp format used for the log messages.|"OK"|
-|DefaultDeclineLabel|string|All log messages below this level are ignored.|"Cancel"|
+|DefaultCloseLabel|string|The text which is shown to close a dialog.|"OK"|
+|DefaultConfirmLabel|string|The text which is shown to confirm a dialog.|"OK"|
+|DefaultDeclineLabel|string|The text which is shown to decline a dialog.|"Cancel"|
 
 ### How to set a option property
