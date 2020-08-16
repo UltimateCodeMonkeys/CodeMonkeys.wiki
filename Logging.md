@@ -78,7 +78,7 @@ logger.EnableDebugLogging();
 ```
 
 ## Options
-Every log service implementation has a static `Options` property with which you can control the behavior of it. Please refer to the corresponding wiki page to see the log service specific options.
+The `ScopedLogService<TOptions>` implementations have a static `Options` property with which you can control the service behavior. Please refer to the corresponding wiki page to see the implementation specific options.
 
 The abstract `LogOptions` base class has the following properties:
 |Name|Type|Description|Default value|
