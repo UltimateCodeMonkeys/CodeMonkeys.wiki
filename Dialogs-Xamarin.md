@@ -13,4 +13,4 @@ service.ShowAlertAsync("MyTitle", "MyMessage");
 ```
 
 ## Options
-No options available.
+No additional options available.
