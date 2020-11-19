@@ -1,11 +1,11 @@
 # Platform specific registrations 
-ˋˋˋcsharp 
+ˋˋˋcsharp
 var registration = new RegistrationInfo<MainViewModel, MainViewAndroid>()
 {
     Platform = DevicePlatforms.Android
 };
   
-ˋˋˋcsharp 
+ˋˋˋcsharp
 navigationService.Register<MainViewModel, MainViewAndroid()
     .OnPlatform(DevicePlatforms.Android);
 ˋˋˋ
