@@ -3,7 +3,7 @@
 
 # Setup
 
-Logging can be enabled calling `ViewModelNavigationService.SetupLogging(myLogServiceInstance)`.
+Logging can be enabled calling `NavigationService.SetupLogging(myLogServiceInstance)`.
   
 An `IDependencyContainer` has to be registered in order to use the NavigationService.
 The `IDependencyContainer` is used to create the ViewModel instances.
@@ -64,22 +64,9 @@ navigationService.Register<LocationViewModel, LocationView>()
 ## Using the extension methods
 
 The extension methods provide registration functionality in fluent style:
-
-* Registering ViewModel to View  
-`navigationService.Register<MainViewModel, MainView>();`
-* Registering ViewModel to specific views for phone, tablet, desktop  
-`navigationService.Register<MainViewModel, MainViewPhone, MainViewTablet>();`  
-`navigationService.Register<MainViewModel, MainViewPhone, MainViewTablet, MainViewDesktop>()`  
-* Making a registration platform specific
-`navigationService.Register<MainViewModel, MainView>().OnPlatform(DevicePlatforms.Android);`    
-
-Some fluent example:
-```csharp
-navigationService.Register<MainViewModel, MainView>()
-    .OnPlatform(DevicePlatforms.Android)
-    .OnPlatform(DevicePlatforms.iOS)
-    .WithCondition(() => true);
-```  
+`navigationService.Register<MainViewModel, MainView>()
+    .WithCondition(MethodReturningBool);`
+  
 
 # Navigating
 When you want to navigate from one ViewModel to another, you just have to resolve the `INavigationService` instance in your ViewModel and call one of the two methods below:  
