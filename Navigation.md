@@ -3,40 +3,39 @@
 
 # Setup
 
-Enable logging  
-`ViewModelNavigationService.SetupLogging(myLogServiceInstance)`
+Logging can be enabled calling `ViewModelNavigationService.SetupLogging(myLogServiceInstance)`.
   
-DI container necessary to resolve ViewModel instances  
+An `IDependencyContainer` has to be registered in order to use the NavigationService.
+The `IDependencyContainer` is used to create the ViewModel instances.
 
   
 # Registration
 
-You can either use the `NavigationRegistration` class or register ViewModels and Views using generic methods from the `ViewModelNavigationServiceExtensions`
+You can either pass an `INavigationRegistration` instance or register ViewModels and Views using generic methods from the `ViewModelNavigationServiceExtensions`
   
   
-## Using the `NavigationRegistration` class
+## Using the `INavigationRegistration` class
   
 ```csharp
-public class NavigationRegistration :
-    INavigationRegistration
+public interface INavigationRegistration
 {
-    public virtual Type ViewModelInterfaceType { get; internal set; }
-    public virtual Type ViewType { get; internal set; }
+    Type ViewModelType { get; }
+    Type ViewType { get; }
 
-    public bool PreCreateInstance { get; set; } = true;
+    bool ResolveViewUsingDependencyInjection { get; set; }
 
-    public DevicePlatforms Platform { get; set; } = DevicePlatforms.All;
+    bool PreCreateInstance { get; set; }
+
+
+    Func<bool> Condition { get; set; }
 }
 ```
   
 First, you create your `NavigationRegistration` instance containing the values you want to register, e.g.:
 ```csharp
-var registration = new NavigationRegistration
-{
-    ViewModelInterfaceType = typeof(IMainViewModel),
-    ViewType = typeof(MainView),
-    Platform = DevicePlatforms.Android | DevicePlatforms.iOS
-};
+var registration = new NavigationRegistration(
+    typeof(IMainViewModel),
+    typeof(MainView));
 ```
 Afterwards, you just pass this instance into the navigation service, calling  
 `public void Register(INavigationRegistration registrationInfo)`:
@@ -45,7 +44,7 @@ navigationService.Register(registration);
 ```
 
 You can also use the generic registration method.
-This method just provides basic registration logic (all platforms, always pre-create views), but you can use the extension methods afterwards.  
+This method creates a default INavigationRegistration (don't use DI, don't pre-create, no condition), but you can use the extension methods afterwards.  
 ```csharp
 public INavigationRegistration Register<TViewModel, TView>()  
     where TViewModel : IViewModel  
@@ -55,11 +54,10 @@ public INavigationRegistration Register<TViewModel, TView>()
 ```csharp
 navigationService.Register<IMainViewModel, MainView>();
 ```
-
-E.g. only for Android:
+To add a specific condition:
 ```csharp
-navigationService.Register<IMainViewModel, MainView>()
-    .OnPlatform(DevicePlatforms.Android);
+navigationService.Register<LocationViewModel, LocationView>()
+    .WithCondition(() => service.IsGpsAvailable);
 ```
   
   
@@ -68,39 +66,31 @@ navigationService.Register<IMainViewModel, MainView>()
 The extension methods provide registration functionality in fluent style:
 
 * Registering ViewModel to View  
-`navigationService.Register<IMainViewModel, MainView>(preCreateInstance: false);`
+`navigationService.Register<MainViewModel, MainView>();`
 * Registering ViewModel to specific views for phone, tablet, desktop  
-`navigationService.Register<IMainViewModel, MainViewPhone, MainViewTablet>();`  
-`navigationService.Register<IMainViewModel, MainViewPhone, MainViewTablet, MainViewDesktop>()`  
+`navigationService.Register<MainViewModel, MainViewPhone, MainViewTablet>();`  
+`navigationService.Register<MainViewModel, MainViewPhone, MainViewTablet, MainViewDesktop>()`  
 * Making a registration platform specific
-`navigationService.Register<IMainViewModel, MainView>().OnPlatform(DevicePlatforms.Android);`  
-* Enabling or disabling view pre-creation
-`navigationService.Register<IMainViewModel, MainView>().OnPlatform(DevicePlatforms.Android);`  
-* Setting the main page  
-`navigationService.SetRoot<IMainViewModel>(mainViewModelInstance);`  
+`navigationService.Register<MainViewModel, MainView>().OnPlatform(DevicePlatforms.Android);`    
 
 Some fluent example:
 ```csharp
-navigationService.Register<IMainViewModel, MainView>()
+navigationService.Register<MainViewModel, MainView>()
     .OnPlatform(DevicePlatforms.Android)
     .OnPlatform(DevicePlatforms.iOS)
-    .Prebuild();
+    .WithCondition(() => true);
 ```  
 
 # Navigating
-When you want to navigate from one ViewModel to another, there are different approaches on how to achieve this goal.  
-The first and obvious one is that you just use the NavigationService's methods:  
+When you want to navigate from one ViewModel to another, you just have to resolve the `INavigationService` instance in your ViewModel and call one of the two methods below:  
 `public virtual async Task ShowAsync<TDestinationViewModel>()`  
 `public virtual async Task ShowAsync<TDestinationViewModel, TModel>(TModel model)`  
-  
-In addition, you can also use the `ViewModelBase` from the `CodeMonkeys.MVVM.ViewModels.Navigation` namespace which provide methods to show another ViewModel or close the current one.
-Of course they are just using the NavigationService aswell, but in my opinion it's just a little bit more convinient.
 
-Example using the NavigationService:
+Example
 ```csharp
 public class LoginViewModel
 {
-    private readonly IViewModelNavigationService _navigationService;
+    private readonly INavigationService _navigationService;
     private readonly ILoginService _loginService;
 
     public string UserName { get; set; }
@@ -109,7 +99,7 @@ public class LoginViewModel
     public ICommand LoginCommand => new AsyncCommand(LoginAsync);
 
     public LoginViewModel(
-        IViewModelNavigationService navigationService,
+        INavigationService navigationService,
         ILoginService loginService)
     {
         _navigationService = navigationService;
@@ -123,41 +113,7 @@ public class LoginViewModel
             Password,
             out LoginResult loginResult)
         {
-            await _navigationService.ShowAsync<IMainViewModel>(
-                loginResult.User);
-        }
-
-        // some error handling        
-    }
-}
-```
-  
-  
-Example using the `CodeMonkeys.MVVM.ViewModels.Navigation` ViewModelBase:
-```csharp
-public class LoginViewModel :
-    CodeMonkeys.MVVM.ViewModels.Navigation.ViewModelBase
-{
-    private readonly ILoginService _loginService;
-
-    public string UserName { get; set; }
-    public string Password { get; set; }
-
-    public ICommand LoginCommand => new AsyncCommand(LoginAsync);
-
-    public LoginViewModel(ILoginService loginService)
-    {
-        _loginService = loginService;
-    }
-    
-    private async Task LoginAsync()
-    {
-        if (_loginService.TryLoginAsync(
-            UserName,
-            Password,
-            out LoginResult loginResult)
-        {
-            await ShowAsync<IMainViewModel>(
+            await _navigationService.ShowAsync<MainViewModel, User>(
                 loginResult.User);
         }
 
