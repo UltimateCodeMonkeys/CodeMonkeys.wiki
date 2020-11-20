@@ -3,7 +3,7 @@
 
 # Prerequisites
   
-An `IDependencyContainer` has to be registered in order to use the NavigationService.
+An `IDependencyContainer` has to be registered in order to use the NavigationService.  
 The `IDependencyContainer` is used to create the ViewModel instances.
   
 ViewModels you want to register in navigation routes have to implement the interface `IViewModel`.  
