@@ -73,7 +73,7 @@ The extension methods provide registration functionality in fluent style:
   
 
 # Navigating
-When you want to navigate from one ViewModel to another, you just have to resolve the `INavigationService` instance in your ViewModel and call 
+When you want to navigate from one ViewModel to another, you just have to resolve the `INavigationService` instance in your ViewModel and call   
 `public virtual async Task ShowAsync<TDestinationViewModel>()`  
   
 ```csharp
@@ -97,9 +97,9 @@ public class MainViewModel :
 ```
 
 ## Passing parameters
-In many cases you have or want to pass values from one ViewModel to another when navigating.
-With CodeMonkeys, this is possible implementing the `IViewModel<T>` interface, where `T` is the type of data your ViewModel depends on.
-For those ViewModels you can use the navigation method that allows passing parameters:
+In many cases you have or want to pass values from one ViewModel to another when navigating.  
+With CodeMonkeys, this is possible implementing the `IViewModel<T>` interface, where `T` is the type of data your ViewModel depends on.  
+For those ViewModels you can use the navigation method that allows passing parameters:  
 `public virtual async Task ShowAsync<TDestinationViewModel, TData>(TData data)`  
 
 Example
