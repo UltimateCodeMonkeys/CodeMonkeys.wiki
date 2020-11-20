@@ -29,6 +29,6 @@
 ### [Messaging](Messaging)
 
 ### [Navigation](Navigation)
-- [Xamarin.Forms](Navigation-Xamarin)
+- [Xamarin.Forms](Xamarin.Forms-Navigation-specials)
 
 - [WPF](Navigation-WPF)
