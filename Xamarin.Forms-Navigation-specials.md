@@ -1,3 +1,7 @@
+# Using Master-Detail Page
+
+# Using TabbedPage
+
 # Registering a navigation route for a specific platform
 There are scenarios in which you have to register the same ViewModel with different views for different platforms, e.g. because the look should differ on Android and iOS to have a native feeling. CodeMonkeys Navigation service for Xamarin.Forms supports two different approaches for this.
 
