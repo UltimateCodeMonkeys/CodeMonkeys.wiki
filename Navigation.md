@@ -145,4 +145,4 @@ public class MainViewModel :
 }
 ```
   
-When navigation occurs, the destination ViewModel is resolved and `InitializeAsync<T>` is called using the parameter from `ShowAsync<TViewModel, TData>`.
+When navigation occurs, the destination ViewModel is resolved and `InitializeAsync<T>` is called on it, passing the parameter from `ShowAsync<TViewModel, TData>`.
