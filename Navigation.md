@@ -71,6 +71,9 @@ The extension methods provide registration functionality in fluent style:
 # Navigating
 When you want to navigate from one ViewModel to another, you just have to resolve the `INavigationService` instance in your ViewModel and call one of the two methods below:  
 `public virtual async Task ShowAsync<TDestinationViewModel>()`  
+
+## Passing parameters
+
 `public virtual async Task ShowAsync<TDestinationViewModel, TModel>(TModel model)`  
 
 Example
