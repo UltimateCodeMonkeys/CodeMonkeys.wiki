@@ -1,1 +1,1 @@
-tbd
+`CodeMonkeys.MVVM.ViewModelFactory`
