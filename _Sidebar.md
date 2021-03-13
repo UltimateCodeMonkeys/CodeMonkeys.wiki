@@ -26,6 +26,8 @@
 
 - [ViewModels](MVVM-ViewModels)
 
+- [ViewModelFactory](MVVM-ViewModelFactory)
+
 ### [Messaging](Messaging)
 
 ### [Navigation](Navigation)
