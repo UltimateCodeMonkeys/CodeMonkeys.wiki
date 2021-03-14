@@ -47,3 +47,10 @@ There are different possibilities to resolve a ViewModel instance:
 2. `Resolve(Type)` --> `return IViewModel`
 3. `ResolveAsync<T> where T : class, IViewModel` --> `return Task<T>`
 4. `ResolveAsync(Type)` --> `return Task<IViewModel>`
+5. `Resolve<TViewModel, TData>(TData) where TViewModel : class, IViewModel<TData>` --> `return TViewModel`
+6. `Resolve<TData>(Type, TData)` --> `return IViewModel<TData>`
+7. `ResolveAsync<TViewModel, TData>(TData) where TViewModel : class, IViewModel` --> `return Task<TViewModel>`
+8. `ResolveAsync<TData>(Type, TData)` --> `return Task<IViewModel<TData>>`
+9. `ResolveFromModelAsync<TViewModel, TModel>(TModel) where TViewModel : class, IViewModel<TModel>` --> `return Task<TViewModel>`
+10. `ResolveFromModelAsync<TModel>(TModel)` --> `return Task<IViewModel<TModel>>`
+11. `ResolveFromModelAsync<TViewModel>(object) where TViewModel : class, IViewModel` --> `return Task<TViewModel>`
