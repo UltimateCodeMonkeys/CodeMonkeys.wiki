@@ -21,3 +21,9 @@ There are two methods to register ViewModel types in the factory:
 2. `Register<TImplementation> where TImplementation : class, IViewModel`  
     With this method you can just register a ViewModel type without having to create interfaces.  
     `TImplementation` must implement `CodeMonkeys.MVVM.IViewModel`
+  
+```csharp
+ViewModelFactory.Register<IMainViewModel, MainViewModel>();
+ViewModelFactory.Register<LoginViewModel>();
+ViewModelFactory.Register<UserProfileViewModel>();
+```
