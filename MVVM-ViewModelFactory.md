@@ -27,3 +27,23 @@ ViewModelFactory.Register<IMainViewModel, MainViewModel>();
 ViewModelFactory.Register<LoginViewModel>();
 ViewModelFactory.Register<UserProfileViewModel>();
 ```
+  
+By default, registering a ViewModel via the factory will result in `InitializeAsync` being called when resolving it.  
+In case you want to disable it for certain types, you can use the `DontInitialize()` extension method in fluent style:  
+`ViewModelFactory.Register<UninizializedViewModel>().DontInitialize();`
+  
+It is also possible to register a specific model type for a ViewModel to later resolve the matching ViewModel by passing the model instance:
+```csharp
+ViewModelFactory.Register<UserProfileViewModel>().WithModel<User>();
+
+var userProfileViewModel = await ViewModelFactory.ResolveFromModelAsync<User>(userObject);
+```
+Please be aware that in this case, `IUserProfileViewModel` must implement `IViewModel<User>` and `InitializeAsync<User>` is called!
+  
+  
+# Resolving
+There are different possibilities to resolve a ViewModel instance:
+1. `Resolve<T> where T : class, IViewModel` --> `return T`
+2. `Resolve(Type)` --> `return IViewModel`
+3. `ResolveAsync<T> where T : class, IViewModel` --> `return Task<T>`
+4. `ResolveAsync(Type)` --> `return Task<IViewModel>`
